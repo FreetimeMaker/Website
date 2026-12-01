@@ -127,4 +127,4 @@ Questions about a project or interested in collaborating?
 
 ## License
 
-Licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See [LICENSE.txt](LICENSE.txt) for the full terms.
+Licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full terms.
