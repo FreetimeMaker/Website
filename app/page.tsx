@@ -79,6 +79,11 @@ const links = [
     "Guides and project resources",
     "https://docs.free-time.me",
   ],
+  [
+    "All API dashboard",
+    "Dashboard for All API and more",
+    "https://dashboard.free-time.me",
+  ],
 ];
 
 function ExpressiveFlower({ className }: { className: string }) {

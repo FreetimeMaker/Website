@@ -32,6 +32,24 @@ The site uses a Material 3 Expressive-inspired design with tonal surfaces, round
 
 Exact dependency versions are tracked in `package.json` and `package-lock.json`.
 
+### TypeScript tooling compatibility
+
+TypeScript 7 remains available as the native `tsc` compiler through the
+`@typescript/native` npm alias. The `typescript` package name points to
+`@typescript/typescript6`, which provides the TypeScript 6 compiler API required
+by `typescript-eslint` and other API-based tools. This follows Microsoft's
+[side-by-side installation guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0)
+and avoids downgrading the native compiler or disabling lint rules. Tools that
+import `typescript`, including Next.js's API-based type check, use the
+compatibility API; `npx tsc` uses TypeScript 7.
+
+Keep both aliases until the lint tooling supports the native TypeScript API.
+To check the native compiler directly, run:
+
+```sh
+npx tsc --noEmit
+```
+
 ## Getting started
 
 ### Prerequisites

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -72,7 +72,7 @@ body {
     margin: 0;
     background: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
-    font-family: "Segoe UI Variable", "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI Variable', 'Segoe UI', Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 a {
@@ -462,7 +462,7 @@ h2 {
     height: 320px;
 }
 .project-visual::before {
-    content: "";
+    content: '';
     position: absolute;
     width: 260px;
     height: 260px;
@@ -743,7 +743,7 @@ html.dark .contact-section h2 > span {
 .text-link::after,
 .site-header nav a::after,
 .panel-link::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
