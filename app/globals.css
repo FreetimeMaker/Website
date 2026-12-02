@@ -31,6 +31,12 @@
     --motion-expressive: cubic-bezier(0.2, 0.8, 0.2, 1.2);
     --radius-card: 32px;
     --radius-large: 48px;
+    --glass-backdrop-core: 30%;
+    --glass-tint-opacity: 58%;
+    --glass-highlight: 82%;
+    --glass-panel-highlight: 92%;
+    --glass-rim: 36%;
+    --glass-shadow: 12%;
 }
 
 html.dark {
@@ -70,7 +76,28 @@ html {
 }
 body {
     margin: 0;
-    background: var(--md-sys-color-surface);
+    background:
+        radial-gradient(
+            ellipse 72% 30rem at 0% 10%,
+            var(--project-lavender) var(--glass-backdrop-core),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 65% 34rem at 100% 43%,
+            var(--project-mint) var(--glass-backdrop-core),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 70% 28rem at 0% 72%,
+            var(--project-peach) var(--glass-backdrop-core),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 68% 30rem at 100% 96%,
+            var(--project-blue) var(--glass-backdrop-core),
+            transparent
+        ),
+        var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
     font-family: 'Segoe UI Variable', 'Segoe UI', Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -135,15 +162,51 @@ button:focus-visible {
     border-radius: 16px;
 }
 .site-header nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
     margin-left: auto;
     padding: 6px;
     border-radius: 100px;
-    background: var(--md-sys-color-surface-container);
     font-size: 14px;
     font-weight: 600;
+}
+.site-header nav,
+.hero-copy,
+.developer-panel,
+.contact-section {
+    position: relative;
+    isolation: isolate;
+}
+.liquid-glass-layer {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    border-radius: inherit;
+    overflow: clip;
+    container-type: size;
+    pointer-events: none;
+}
+/* Use the panel's asymmetric outline instead of the package's rounded rim. */
+.liquid-glass-layer > :not(.liquid-glass-optics) {
+    display: none;
+}
+.liquid-glass-optics {
+    border-radius: inherit;
+}
+.liquid-glass-optics > .glass {
+    border-radius: inherit !important;
+    box-shadow: none !important;
+}
+.liquid-glass-fill {
+    width: 100cqw;
+    height: 100cqh;
+}
+@media (prefers-reduced-motion: reduce) {
+    .liquid-glass-layer {
+        display: none;
+    }
 }
 .site-header nav a {
     padding: 14px 22px;
@@ -515,28 +578,7 @@ h2 {
 .project-app-icon img {
     border-radius: 24px;
 }
-.project-monogram {
-    z-index: 1;
-    display: grid;
-    place-content: center;
-    grid-auto-flow: column;
-    width: 140px;
-    height: 140px;
-    border-radius: 42px 56px 42px 56px;
-    font-size: 80px;
-    font-weight: 750;
-    letter-spacing: -6px;
-    background: color-mix(
-        in srgb,
-        var(--md-sys-color-surface) 55%,
-        transparent
-    );
-    transform: rotate(-8deg);
-}
-.standalone-icon {
-    position: relative;
-    border-radius: 24px;
-}
+
 .project-info {
     display: flex;
     flex-direction: column;
@@ -682,7 +724,7 @@ h3 {
     border-radius: 56px 56px 24px 56px;
     margin-bottom: 48px;
 }
-.contact-section > :not(.contact-flower) {
+.contact-section > :not(.contact-flower, .liquid-glass-layer) {
     position: relative;
 }
 .contact-flower {
@@ -738,6 +780,153 @@ html.dark .contact-section h2 > span {
     color: var(--md-sys-color-on-secondary-container);
 }
 
+/* Repeated surfaces use lightweight glass so only the main panels need SVG refraction. */
+:where(.site-header nav, .hero-copy, .developer-panel, .contact-section) {
+    --glass-highlight: var(--glass-panel-highlight);
+}
+.site-header nav,
+.hero-copy,
+.developer-panel,
+.contact-section,
+.project-card,
+.project-visual,
+.about-section,
+.technology,
+.link-grid > a,
+.site-footer,
+.theme-toggle,
+.project-open,
+.link-grid > a > span,
+.site-header nav a:last-child,
+.site-footer > a:last-child,
+.about-copy > .text-link,
+.button.primary {
+    background: linear-gradient(
+        145deg,
+        color-mix(
+            in srgb,
+            var(--glass-tint, var(--md-sys-color-surface-container)) 84%,
+            var(--md-sys-color-on-primary)
+        ),
+        color-mix(
+            in srgb,
+            var(--glass-tint, var(--md-sys-color-surface-container))
+                var(--glass-tint-opacity),
+            transparent
+        )
+    );
+    box-shadow:
+        inset 0 1px 0
+            color-mix(in srgb, white var(--glass-highlight), transparent),
+        inset 0 0 0 1px
+            color-mix(
+                in srgb,
+                var(--md-sys-color-outline) var(--glass-rim),
+                transparent
+            ),
+        0 6px 20px
+            color-mix(
+                in srgb,
+                var(--md-sys-color-primary) var(--glass-shadow),
+                transparent
+            );
+}
+.project-card,
+.about-section,
+.link-grid > a,
+.site-footer {
+    backdrop-filter: blur(12px) saturate(125%);
+}
+.site-header nav,
+.hero-copy,
+.contact-section {
+    --glass-tint: var(--md-sys-color-primary-container);
+}
+.developer-panel,
+.theme-toggle {
+    --glass-tint: var(--md-sys-color-tertiary-container);
+}
+.site-header nav,
+.hero-copy,
+.developer-panel,
+.contact-section {
+    background: transparent;
+}
+:is(.site-header nav, .hero-copy, .developer-panel, .contact-section)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--glass-tint) 64%, transparent),
+        color-mix(in srgb, var(--glass-tint) 36%, transparent)
+    );
+    pointer-events: none;
+}
+:is(.site-header nav, .hero-copy, .developer-panel, .contact-section):not(
+        :has(.liquid-glass-optics)
+    )::before {
+    backdrop-filter: blur(14px) saturate(125%);
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(
+        .site-header nav,
+        .hero-copy,
+        .developer-panel,
+        .contact-section
+    )::before {
+        backdrop-filter: blur(14px) saturate(125%);
+    }
+}
+.project-card {
+    --glass-tint: var(--md-sys-color-surface-container-low);
+}
+.project-visual {
+    --glass-tint: var(--project-container);
+}
+.technology,
+.project-open {
+    --glass-tint: var(--md-sys-color-surface);
+}
+.site-header nav a:last-child,
+.site-footer > a:last-child,
+.link-grid > a > span,
+.about-copy > .text-link {
+    --glass-tint: var(--md-sys-color-secondary-container);
+}
+.button.primary {
+    --glass-tint: var(--md-sys-color-primary);
+    background: linear-gradient(
+        145deg,
+        color-mix(
+            in srgb,
+            var(--glass-tint) 94%,
+            var(--md-sys-color-on-primary)
+        ),
+        var(--glass-tint)
+    );
+}
+.site-footer {
+    border-radius: 28px 28px 12px 28px;
+    margin-bottom: 16px;
+    padding: 16px;
+}
+html.dark {
+    --glass-backdrop-core: 22%;
+    --glass-tint-opacity: 88%;
+    --glass-highlight: 14%;
+    --glass-panel-highlight: 20%;
+    --glass-rim: 23%;
+    --glass-shadow: 0%;
+}
+@media (forced-colors: active) {
+    .liquid-glass-layer {
+        display: none;
+    }
+}
+
 /* State layers retain each component's contrast-paired container and content roles. */
 .button::after,
 .text-link::after,
@@ -783,9 +972,8 @@ html.dark .contact-section h2 > span {
         transform: rotate(12deg);
     }
     .project-card:hover {
-        background: var(--md-sys-color-surface-container);
+        --glass-tint: var(--md-sys-color-surface-container);
         transform: translateY(-4px);
-        box-shadow: 0 6px 18px #0000000d;
     }
     .project-card:hover .project-open {
         border-radius: 16px;
@@ -795,7 +983,7 @@ html.dark .contact-section h2 > span {
         transform: rotate(2deg) translateY(-4px);
     }
     .link-grid > a:hover {
-        background: var(--md-sys-color-surface-container-high);
+        --glass-tint: var(--md-sys-color-surface-container-high);
         border-radius: 18px;
     }
     .link-grid > a:hover > span {
