@@ -392,12 +392,12 @@ export default function HomePage() {
                                             className="technology-icon-container"
                                             aria-hidden="true"
                                         >
-                                            <span
+                                            <Image
                                                 className="technology-icon"
-                                                style={{
-                                                    maskImage: `url(/images/${image}.png)`,
-                                                    WebkitMaskImage: `url(/images/${image}.png)`,
-                                                }}
+                                                src={`/images/${image}.png`}
+                                                alt=""
+                                                width={28}
+                                                height={28}
                                             />
                                         </span>
                                         <span>{name}</span>

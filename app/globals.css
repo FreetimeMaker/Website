@@ -718,23 +718,17 @@ h3 {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid color-mix(in srgb, var(--stack-ink) 12%, transparent);
+    border-radius: 16px;
     background: var(--stack-container);
-    color: var(--stack-ink);
 }
 .technology-icon {
     display: block;
-    width: 24px;
-    height: 24px;
-    background: currentColor;
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    -webkit-mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
 }
 .link-grid {
     display: grid;
