@@ -70,15 +70,15 @@ const projects = [
 ]
 
 const technologies = [
-    ['Kotlin', 'kt'],
-    ['Java', 'java'],
-    ['C#', 'cs'],
-    ['HTML', 'html'],
-    ['CSS', 'css'],
-    ['Git', 'git'],
-    ['GitHub', 'gh'],
-    ['GitLab', 'gitlab'],
-    ['Linux', 'linux'],
+    ['Kotlin', 'kt', 'lavender'],
+    ['Java', 'java', 'peach'],
+    ['C#', 'cs', 'lavender'],
+    ['HTML', 'html', 'peach'],
+    ['CSS', 'css', 'blue'],
+    ['Git', 'git', 'mint'],
+    ['GitHub', 'gh', 'primary'],
+    ['GitLab', 'gitlab', 'peach'],
+    ['Linux', 'linux', 'mint'],
 ]
 
 const links = [
@@ -383,14 +383,23 @@ export default function HomePage() {
                         <div className="toolbox">
                             <p className="eyebrow">LANGUAGES & TOOLS</p>
                             <div className="technology-list">
-                                {technologies.map(([name, image]) => (
-                                    <div className="technology" key={name}>
-                                        <Image
-                                            src={`/images/${image}.png`}
-                                            alt=""
-                                            width={26}
-                                            height={26}
-                                        />
+                                {technologies.map(([name, image, tone]) => (
+                                    <div
+                                        className={`technology technology--${tone}`}
+                                        key={name}
+                                    >
+                                        <span
+                                            className="technology-icon-container"
+                                            aria-hidden="true"
+                                        >
+                                            <span
+                                                className="technology-icon"
+                                                style={{
+                                                    maskImage: `url(/images/${image}.png)`,
+                                                    WebkitMaskImage: `url(/images/${image}.png)`,
+                                                }}
+                                            />
+                                        </span>
                                         <span>{name}</span>
                                     </div>
                                 ))}

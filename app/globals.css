@@ -627,22 +627,27 @@ h3 {
     font-weight: 650;
     line-height: 1.4;
 }
+.technology--lavender,
 .stack-chip--lavender {
     --stack-container: var(--project-lavender);
     --stack-ink: var(--project-on-lavender);
 }
+.technology--blue,
 .stack-chip--blue {
     --stack-container: var(--project-blue);
     --stack-ink: var(--project-on-blue);
 }
+.technology--peach,
 .stack-chip--peach {
     --stack-container: var(--project-peach);
     --stack-ink: var(--project-on-peach);
 }
+.technology--mint,
 .stack-chip--mint {
     --stack-container: var(--project-mint);
     --stack-ink: var(--project-on-mint);
 }
+.technology--primary,
 .stack-chip--primary {
     --stack-container: var(--md-sys-color-primary-container);
     --stack-ink: var(--md-sys-color-on-primary-container);
@@ -709,10 +714,27 @@ h3 {
     font-size: 14px;
     font-weight: 600;
 }
-.technology img {
+.technology-icon-container {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--stack-container);
+    color: var(--stack-ink);
+}
+.technology-icon {
+    display: block;
     width: 24px;
     height: 24px;
-    object-fit: contain;
+    background: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
 }
 .link-grid {
     display: grid;
