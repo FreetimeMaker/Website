@@ -606,6 +606,47 @@ h3 {
     color: var(--md-sys-color-on-surface-variant);
     margin: 12px 0 24px;
 }
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+.stack-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 10px;
+    background: var(--stack-container);
+    color: var(--stack-ink);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+.stack-chip--lavender {
+    --stack-container: var(--project-lavender);
+    --stack-ink: var(--project-on-lavender);
+}
+.stack-chip--blue {
+    --stack-container: var(--project-blue);
+    --stack-ink: var(--project-on-blue);
+}
+.stack-chip--peach {
+    --stack-container: var(--project-peach);
+    --stack-ink: var(--project-on-peach);
+}
+.stack-chip--mint {
+    --stack-container: var(--project-mint);
+    --stack-ink: var(--project-on-mint);
+}
+.stack-chip--primary {
+    --stack-container: var(--md-sys-color-primary-container);
+    --stack-ink: var(--md-sys-color-on-primary-container);
+}
 .project-source {
     display: inline-flex;
     align-items: center;

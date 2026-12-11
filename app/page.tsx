@@ -10,6 +10,15 @@ export const metadata: Metadata = {
     alternates: { canonical: '/' },
 }
 
+const technologyTones = {
+    Kotlin: 'lavender',
+    'Jetpack Compose': 'blue',
+    'Material 3': 'peach',
+    Room: 'mint',
+    Ktor: 'primary',
+    Supabase: 'mint',
+} as const
+
 const projects = [
     {
         name: 'GeoWeather',
@@ -20,6 +29,7 @@ const projects = [
         screenshot: '/images/geoweather_action.png',
         href: 'https://github.com/FreetimeMaker/GeoWeather',
         color: 'mint',
+        stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Ktor'] as const,
     },
     {
         name: 'SuperSMP Companion',
@@ -30,6 +40,7 @@ const projects = [
         screenshot: '/images/ssmpc_action.png',
         href: 'https://github.com/FreetimeMaker/SuperSMP-Companion-App',
         color: 'peach',
+        stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Ktor'] as const,
     },
     {
         name: 'Luma Store',
@@ -42,6 +53,7 @@ const projects = [
             'Luma Store Discover tab with featured apps and categories',
         href: 'https://github.com/FreetimeMaker/Luma-Store-Android',
         color: 'lavender',
+        stack: ['Kotlin', 'Jetpack Compose', 'Ktor', 'Supabase'] as const,
     },
     {
         name: 'Dualist',
@@ -53,6 +65,7 @@ const projects = [
         screenshotAlt: 'Dualist with the New Task dialog open',
         href: 'https://github.com/FreetimeMaker/Dualist',
         color: 'blue',
+        stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room'] as const,
     },
 ]
 
@@ -310,6 +323,19 @@ export default function HomePage() {
                                     </p>
                                     <h3>{project.name}</h3>
                                     <p>{project.description}</p>
+                                    <ul
+                                        className="project-stack"
+                                        aria-label={`${project.name} technology stack`}
+                                    >
+                                        {project.stack.map((technology) => (
+                                            <li
+                                                className={`stack-chip stack-chip--${technologyTones[technology]}`}
+                                                key={technology}
+                                            >
+                                                {technology}
+                                            </li>
+                                        ))}
+                                    </ul>
                                     <span className="project-source">
                                         View source on GitHub{' '}
                                         <span aria-hidden="true">↗</span>
