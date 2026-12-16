@@ -103,6 +103,11 @@ const links = [
         'Dashboard for All API and more',
         'https://dashboard.free-time.me',
     ],
+    [
+        'Cat Clicker',
+        'Web Clicker Game that is all about Cats',
+        'https://freetimemaker.github.io/Cat-Clicker-Web',
+    ],
 ]
 
 function ExpressiveFlower({ className }: { className: string }) {
