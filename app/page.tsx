@@ -106,7 +106,7 @@ const links = [
     [
         'Cat Clicker',
         'Web Clicker Game that is all about Cats',
-        'https://freetimemaker.github.io/Cat-Clicker-Web',
+        'https://cat.free-time.me',
     ],
 ]
 
