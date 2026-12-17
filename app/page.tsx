@@ -69,6 +69,20 @@ const projects = [
     },
 ]
 
+const storeProjects = [
+    {
+        name: 'Freetime Makers Spider-Gwen mod',
+        platform: 'Opera GX · Browser mod',
+        store: 'GX.store',
+        description:
+            'Give Opera GX a Spider-Gwen-inspired look and sound with a custom theme, wallpaper, background music, browser sounds, and shaders.',
+        image: '/images/spider-gwen-mod.png',
+        imageAlt: 'Spider-Gwen mod cover from the GX.store listing',
+        href: 'https://store.gx.me/de/mods/6wv7uv/freetime-makers-spider-gwen-mod/',
+        features: ['Theme & wallpaper', 'Music & sounds', 'Shaders'],
+    },
+]
+
 const technologies = [
     ['Kotlin', 'kt', 'lavender'],
     ['Java', 'java', 'peach'],
@@ -170,6 +184,7 @@ export default function HomePage() {
                 <nav aria-label="Main navigation">
                     <LiquidGlassLayer />
                     <a href="#projects">Projects</a>
+                    <a href="#downloads">Downloads</a>
                     <a href="#about">About</a>
                     <a href="#links">Resources</a>
                     <a href="#contact">
@@ -350,10 +365,80 @@ export default function HomePage() {
                         ))}
                     </div>
                 </section>
+                <section
+                    className="section shell downloads-section"
+                    id="downloads"
+                    aria-labelledby="downloads-title"
+                >
+                    <div className="section-heading">
+                        <div>
+                            <p className="eyebrow">02 / DOWNLOADS & STORES</p>
+                            <h2 id="downloads-title">
+                                Made to be used.
+                                <br />
+                                Ready to explore.
+                            </h2>
+                        </div>
+                        <p>
+                            Find my published creations
+                            <br />
+                            on their official store pages.
+                        </p>
+                    </div>
+                    <div className="store-projects">
+                        {storeProjects.map((project) => (
+                            <article className="store-card" key={project.href}>
+                                <div className="store-cover">
+                                    <Image
+                                        src={project.image}
+                                        alt={project.imageAlt}
+                                        width={640}
+                                        height={360}
+                                        sizes="(max-width: 720px) calc(100vw - 52px), (max-width: 1264px) 48vw, 576px"
+                                    />
+                                    <span className="store-badge">
+                                        {project.store}
+                                    </span>
+                                </div>
+                                <div className="store-info">
+                                    <p className="eyebrow">
+                                        {project.platform}
+                                    </p>
+                                    <h3>{project.name}</h3>
+                                    <p className="store-description">
+                                        {project.description}
+                                    </p>
+                                    <ul
+                                        className="store-features"
+                                        aria-label={`${project.name} features`}
+                                    >
+                                        {project.features.map((feature) => (
+                                            <li key={feature}>{feature}</li>
+                                        ))}
+                                    </ul>
+                                    <a
+                                        className="button primary"
+                                        href={project.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Get ${project.name} on ${project.store}`}
+                                    >
+                                        Get it on {project.store}{' '}
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                    <p className="store-note">
+                                        Opens the store listing. Opera GX is
+                                        required to use this mod.
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
                 <section className="about-section" id="about">
                     <div className="shell about-grid">
                         <div>
-                            <p className="eyebrow">02 / ABOUT</p>
+                            <p className="eyebrow">03 / ABOUT</p>
                             <h2>
                                 Curious by nature.
                                 <br />
@@ -419,7 +504,7 @@ export default function HomePage() {
                 >
                     <div className="section-heading">
                         <div>
-                            <p className="eyebrow">03 / RESOURCES</p>
+                            <p className="eyebrow">04 / RESOURCES</p>
                             <h2 id="links-title">
                                 Beyond the
                                 <br />
@@ -447,7 +532,7 @@ export default function HomePage() {
                 <section className="contact-section shell" id="contact">
                     <LiquidGlassLayer radius={32} />
                     <ExpressiveFlower className="contact-flower" />
-                    <p className="eyebrow">04 / GET IN TOUCH</p>
+                    <p className="eyebrow">05 / GET IN TOUCH</p>
                     <h2>
                         Have a project in mind?
                         <br />

@@ -9,6 +9,7 @@ The source code for my personal portfolio at **[free-time.me](https://free-time.
 The portfolio brings together selected projects, the languages and tools I work with, and links to my wider ecosystem of apps and resources.
 
 - **Selected projects** — application previews, concise descriptions, and links to the source code.
+- **Downloads & Stores** — published creations with preview artwork, features, and links to their store listings. Entries are maintained in the `storeProjects` array in `app/page.tsx`.
 - **About** — my approach to development and the technologies I use.
 - **Resources** — access to Luma Store, my F-Droid repository, blog, documentation, and dashboard.
 - **Contact** — direct links to email and GitHub.
