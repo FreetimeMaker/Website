@@ -9,7 +9,7 @@ The source code for my personal portfolio at **[free-time.me](https://free-time.
 The portfolio brings together selected projects, the languages and tools I work with, and links to my wider ecosystem of apps and resources.
 
 - **Selected projects** — application previews, concise descriptions, and links to the source code.
-- **Downloads & Stores** — published creations with preview artwork, features, and links to their store listings. Entries are maintained in the `storeProjects` array in `app/page.tsx`.
+- **Downloads & Stores** — a server-rendered collection with local preview artwork and download links for GX.store, Modrinth, and CurseForge. All entries are visible; cross-listed projects share one card, while Java mods and Bedrock add-ons stay separate.
 - **About** — my approach to development and the technologies I use.
 - **Resources** — access to Luma Store, my F-Droid repository, blog, documentation, and dashboard.
 - **Contact** — direct links to email and GitHub.
@@ -83,32 +83,47 @@ npm run start
 npm run lint
 ```
 
-## Project structure
-
-```text
-app/
-  page.tsx              Portfolio content and project data
-  layout.tsx            Root layout, shared metadata, and theme setup
-  globals.css           Design tokens, layout, and responsive styles
-  robots.ts             Robots directives
-  sitemap.ts            Sitemap generation
-components/
-  theme-provider.tsx    Theme state and context
-  theme-toggle.tsx      Theme switch control
-public/
-  images/               Project previews and technology icons
-  Icons/                Favicons and web manifest
-.github/workflows/
-  nextjs.yml            GitHub Pages build and deployment workflow
-```
-
 ## Updating the portfolio
 
-- **Content and projects:** edit `app/page.tsx`. The `projects`, `technologies`, and `links` arrays define the main collections.
+- **Projects and links:** edit `app/projects.tsx`. The `projects` array contains every featured app and store publication; `technologies` and `links` define the supporting collections. Edit `app/page.tsx` for section layout and introductory text.
 - **Visual design:** edit `app/globals.css`. The `--md-sys-color-*` tokens in `:root` and `html.dark` define paired container and content colors for each theme. Shape and motion tokens control card radii and transition easing.
 - **Images:** add assets to `public/images/` and reference them with `/images/your-file.png`.
 - **Metadata and branding:** update `app/layout.tsx` and the page metadata in `app/page.tsx`.
 - **Domain changes:** review `CNAME`, metadata URLs, structured data, `app/sitemap.ts`, and `app/robots.ts` together.
+
+### Download catalog
+
+All project entries are maintained **manually in `app/projects.tsx`**. There
+is no JSON catalog, import script, or synchronization step. The shared
+`projects` array holds four app projects and 48 store projects, with TypeScript
+checking the fields for each kind of entry:
+
+- Set `kind: 'app'` for a featured application. Include its source URL,
+  screenshot, technology stack, and card color.
+- Set `kind: 'store'` for a downloadable mod or modpack. Include its local image,
+  category, description, features, installation note, and `downloads` links.
+- Add multiple `downloads` entries when the same project is available on
+  Modrinth and CurseForge. Keep separate Java mods and Bedrock add-ons as
+  separate projects, even when their names match.
+- Give each entry a unique `id`. Organize icons under `public/images/icons/`:
+  `techstack/` for language and tool logos, `operagx/` for Opera GX mods,
+  `modrinth/` for Modrinth projects, `apps/` for application icons, and
+  `curseforge/` for CurseForge projects. The portfolio's `logo.png` remains
+  directly in the icons directory. Use local URLs such as
+  `/images/icons/operagx/freetime-makers-spider-gwen-mod.png` and
+  `imageStyle: 'icon'` for store project icons.
+
+`appProjects` and `storeProjects` are derived from the shared list for the two
+page sections. Download cards are rendered directly in `app/page.tsx`, without
+a separate catalog component, client-side search, or store filters.
+Browsing the portfolio does not contact the store APIs or external image hosts.
+
+The store collection includes 30 Opera GX mods and 18 individually verified
+Minecraft projects, with two Modrinth/CurseForge cross-listings. CurseForge's
+member page was Cloudflare-blocked during research, so its 18 projects are a
+verified minimum, not a proven account-wide total. Add further confirmed
+listings directly to `app/projects.tsx`. PleiadesMC Pack is intentionally
+excluded. Store descriptions are not independent testing of every mod.
 
 ## Deployment
 

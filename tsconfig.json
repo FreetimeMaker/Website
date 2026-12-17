@@ -29,8 +29,8 @@
         "app/**/*.tsx",
         "components/**/*.ts",
         "components/**/*.tsx",
-        "Icons/**/*.ts",
-        "Icons/**/*.tsx",
+        "icons/**/*.ts",
+        "icons/**/*.tsx",
         ".next/types/**/*.ts",
         ".next/dev/types/**/*.ts"
     ],

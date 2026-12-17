@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         template: '%s | Freetime Maker',
     },
     description:
-        'Portfolio of Freetime Maker — a developer creating Web and Android apps and open-source projects like GeoWeather, SuperSMP Companion and FreetimeSDK.',
+        'Portfolio of Freetime Maker — a developer creating Web and Android apps and open-source projects like GeoWeather, SuperSMP Companion and many More.',
     applicationName: 'Freetime Maker Portfolio',
     authors: [
         { name: 'Freetime Maker', url: 'https://github.com/FreetimeMaker' },
@@ -54,10 +54,10 @@ export const metadata: Metadata = {
         siteName: 'Freetime Maker',
         title: 'My Portfolio | Freetime Maker',
         description:
-            'Portfolio of Freetime Maker — Web and Android developer behind GeoWeather and SuperSMP Companion.',
+            'Portfolio of Freetime Maker — Web and Android developer behind GeoWeather, SuperSMP Companion and many More.',
         images: [
             {
-                url: '/app/public/images/geoweather.png',
+                url: '/images/icons/apps/geoweather_icon.png',
                 width: 256,
                 height: 256,
                 alt: 'Freetime Maker Portfolio',
@@ -68,37 +68,37 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'My Portfolio | Freetime Maker',
         description:
-            'Portfolio of Freetime Maker — Web and Android developer behind GeoWeather and SuperSMP Companion.',
-        images: ['/images/geoweather.png'],
+            'Portfolio of Freetime Maker — Web and Android developer behind GeoWeather, SuperSMP Companion and many More.',
+        images: ['/images/icons/apps/geoweather_icon.png'],
     },
 
     icons: {
         icon: [
             {
-                url: '/Icons/favicon-32x32.png',
+                url: '/icons/favicon-32x32.png',
                 sizes: '32x32',
                 type: 'image/png',
             },
             {
-                url: '/Icons/favicon-16x16.png',
+                url: '/icons/favicon-16x16.png',
                 sizes: '16x16',
                 type: 'image/png',
             },
             { url: '/Icons/favicon.ico', type: 'image/x-icon' },
             {
-                url: '/Icons/android-chrome-192x192.png',
+                url: '/icons/android-chrome-192x192.png',
                 sizes: '192x192',
                 type: 'image/png',
             },
             {
-                url: '/Icons/android-chrome-512x512.png',
+                url: '/icons/android-chrome-512x512.png',
                 sizes: '512x512',
                 type: 'image/png',
             },
         ],
-        apple: '/Icons/apple-touch-icon.png',
+        apple: '/icons/apple-touch-icon.png',
     },
-    manifest: '/Icons/site.webmanifest',
+    manifest: '/icons/site.webmanifest',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

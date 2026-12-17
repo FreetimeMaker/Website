@@ -3,6 +3,15 @@ import Image from 'next/image'
 import LiquidGlassLayer from '@/components/liquid-glass-layer'
 import ThemeToggle from '@/components/theme-toggle'
 
+import {
+    appProjects,
+    storeProjects,
+    technologyTones,
+    technologies,
+    links,
+    type StoreName,
+} from './projects'
+
 export const metadata: Metadata = {
     title: 'Portfolio',
     description:
@@ -10,119 +19,11 @@ export const metadata: Metadata = {
     alternates: { canonical: '/' },
 }
 
-const technologyTones = {
-    Kotlin: 'lavender',
-    'Jetpack Compose': 'blue',
-    'Material 3': 'peach',
-    Room: 'mint',
-    Ktor: 'primary',
-    Supabase: 'mint',
-} as const
-
-const projects = [
-    {
-        name: 'GeoWeather',
-        category: 'Weather · Android',
-        description:
-            'A weather application with location search and weather information',
-        image: '/images/geoweather_icon.png',
-        screenshot: '/images/geoweather_action.png',
-        href: 'https://github.com/FreetimeMaker/GeoWeather',
-        color: 'mint',
-        stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Ktor'] as const,
-    },
-    {
-        name: 'SuperSMP Companion',
-        category: 'Community · Android',
-        description:
-            'An Android companion for the SuperSMP community, with shop discovery and an interactive community map.',
-        image: '/images/ssmpc_icon.png',
-        screenshot: '/images/ssmpc_action.png',
-        href: 'https://github.com/FreetimeMaker/SuperSMP-Companion-App',
-        color: 'peach',
-        stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Ktor'] as const,
-    },
-    {
-        name: 'Luma Store',
-        category: 'App Store · Android',
-        description:
-            'An Android app store for browsing supported sources, viewing app details, and managing applications in one place.',
-        image: '/images/luma_store_icon.png',
-        screenshot: '/images/luma_store_action.png',
-        screenshotAlt:
-            'Luma Store Discover tab with featured apps and categories',
-        href: 'https://github.com/FreetimeMaker/Luma-Store-Android',
-        color: 'lavender',
-        stack: ['Kotlin', 'Jetpack Compose', 'Ktor', 'Supabase'] as const,
-    },
-    {
-        name: 'Dualist',
-        category: 'Productivity · Android',
-        description:
-            'A task management application for organizing everyday work and keeping track of what needs to get done.',
-        image: '/images/dualist_icon.png',
-        screenshot: '/images/dualist_action.png',
-        screenshotAlt: 'Dualist with the New Task dialog open',
-        href: 'https://github.com/FreetimeMaker/Dualist',
-        color: 'blue',
-        stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room'] as const,
-    },
-]
-
-const storeProjects = [
-    {
-        name: 'Freetime Makers Spider-Gwen mod',
-        platform: 'Opera GX · Browser mod',
-        store: 'GX.store',
-        description:
-            'Give Opera GX a Spider-Gwen-inspired look and sound with a custom theme, wallpaper, background music, browser sounds, and shaders.',
-        image: '/images/spider-gwen-mod.png',
-        imageAlt: 'Spider-Gwen mod cover from the GX.store listing',
-        href: 'https://store.gx.me/de/mods/6wv7uv/freetime-makers-spider-gwen-mod/',
-        features: ['Theme & wallpaper', 'Music & sounds', 'Shaders'],
-    },
-]
-
-const technologies = [
-    ['Kotlin', 'kt', 'lavender'],
-    ['Java', 'java', 'peach'],
-    ['C#', 'cs', 'lavender'],
-    ['HTML', 'html', 'peach'],
-    ['CSS', 'css', 'blue'],
-    ['Git', 'git', 'mint'],
-    ['GitHub', 'gh', 'primary'],
-    ['GitLab', 'gitlab', 'peach'],
-    ['Linux', 'linux', 'mint'],
-]
-
-const links = [
-    [
-        'Luma Store',
-        'Discover and submit applications',
-        'https://luma.free-time.me',
-    ],
-    [
-        'Repositories',
-        'Use my F-Droid, APT, YUM or Maven Repository',
-        'https://repo.free-time.me',
-    ],
-    ['Blog', 'Development notes and updates', 'https://blog.free-time.me'],
-    [
-        'Documentation',
-        'Guides and project resources',
-        'https://docs.free-time.me',
-    ],
-    [
-        'All API dashboard',
-        'Dashboard for All API and more',
-        'https://dashboard.free-time.me',
-    ],
-    [
-        'Cat Clicker',
-        'Web Clicker Game that is all about Cats',
-        'https://cat.free-time.me',
-    ],
-]
+const storeVariants: Record<StoreName, string> = {
+    'GX.store': 'gx',
+    Modrinth: 'modrinth',
+    CurseForge: 'curseforge',
+}
 
 function ExpressiveFlower({ className }: { className: string }) {
     return (
@@ -174,7 +75,7 @@ export default function HomePage() {
                 >
                     <Image
                         className="brand-icon"
-                        src="/images/logo.png"
+                        src="/images/icons/logo.png"
                         alt=""
                         width={44}
                         height={44}
@@ -237,7 +138,7 @@ export default function HomePage() {
                         <div className="panel-header">
                             <Image
                                 className="panel-mark"
-                                src="/images/logo.png"
+                                src="/images/icons/logo.png"
                                 alt=""
                                 width={40}
                                 height={40}
@@ -300,7 +201,7 @@ export default function HomePage() {
                         </p>
                     </div>
                     <div className="project-grid">
-                        {projects.map((project, index) => (
+                        {appProjects.map((project, index) => (
                             <a
                                 className={`project-card ${project.color} ${index < 2 ? 'featured' : ''}`}
                                 href={project.href}
@@ -380,59 +281,120 @@ export default function HomePage() {
                             </h2>
                         </div>
                         <p>
-                            Find my published creations
+                            Browser mods, Minecraft mods, and modpacks.
                             <br />
-                            on their official store pages.
+                            Find your next download on its official store page.
                         </p>
                     </div>
                     <div className="store-projects">
-                        {storeProjects.map((project) => (
-                            <article className="store-card" key={project.href}>
-                                <div className="store-cover">
+                        {storeProjects.map((project) => {
+                            const isIcon = project.imageStyle === 'icon'
+                            const stores = [
+                                ...new Set(
+                                    project.downloads.map(({ store }) => store)
+                                ),
+                            ]
+
+                            return (
+                                <article
+                                    key={project.id}
+                                    className="store-card"
+                                >
                                     <Image
+                                        className={`store-cover${isIcon ? ' store-cover--icon' : ''}`}
                                         src={project.image}
                                         alt={project.imageAlt}
-                                        width={640}
-                                        height={360}
-                                        sizes="(max-width: 720px) calc(100vw - 52px), (max-width: 1264px) 48vw, 576px"
+                                        width={isIcon ? 256 : 640}
+                                        height={isIcon ? 256 : 360}
+                                        sizes="(max-width: 720px) calc(100vw - 52px), (max-width: 1100px) 45vw, 360px"
                                     />
-                                    <span className="store-badge">
-                                        {project.store}
-                                    </span>
-                                </div>
-                                <div className="store-info">
-                                    <p className="eyebrow">
-                                        {project.platform}
-                                    </p>
-                                    <h3>{project.name}</h3>
-                                    <p className="store-description">
-                                        {project.description}
-                                    </p>
-                                    <ul
-                                        className="store-features"
-                                        aria-label={`${project.name} features`}
-                                    >
-                                        {project.features.map((feature) => (
-                                            <li key={feature}>{feature}</li>
-                                        ))}
-                                    </ul>
-                                    <a
-                                        className="button primary"
-                                        href={project.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`Get ${project.name} on ${project.store}`}
-                                    >
-                                        Get it on {project.store}{' '}
-                                        <span aria-hidden="true">↗</span>
-                                    </a>
-                                    <p className="store-note">
-                                        Opens the store listing. Opera GX is
-                                        required to use this mod.
-                                    </p>
-                                </div>
-                            </article>
-                        ))}
+                                    <div className="store-info">
+                                        <ul
+                                            className="store-badges"
+                                            aria-label="Available stores"
+                                        >
+                                            {stores.map((store) => (
+                                                <li
+                                                    key={store}
+                                                    className={`store-badge store-badge--${storeVariants[store]}`}
+                                                >
+                                                    {store}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <h3>{project.name}</h3>
+                                        <p className="store-category">
+                                            {project.category}
+                                        </p>
+                                        <p className="store-description">
+                                            {project.description}
+                                        </p>
+                                        {project.features.length > 0 && (
+                                            <ul className="store-features">
+                                                {project.features.map(
+                                                    (feature) => (
+                                                        <li key={feature}>
+                                                            {feature}
+                                                        </li>
+                                                    )
+                                                )}
+                                            </ul>
+                                        )}
+                                        <div className="store-actions">
+                                            {project.downloads.map(
+                                                ({ store, href }) => (
+                                                    <a
+                                                        key={href}
+                                                        className={`store-download button primary store-download--${storeVariants[store]}`}
+                                                        href={href}
+                                                        aria-label={`Get ${project.name} on ${store}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        Get on {store}{' '}
+                                                        <span aria-hidden="true">
+                                                            ↗
+                                                        </span>
+                                                    </a>
+                                                )
+                                            )}
+                                        </div>
+                                        {project.note && (
+                                            <p className="store-note">
+                                                {project.note}
+                                            </p>
+                                        )}
+                                    </div>
+                                </article>
+                            )
+                        })}
+                    </div>
+                    <div
+                        className="catalog-sources"
+                        aria-label="Creator profiles"
+                    >
+                        <span>More from my creator profiles:</span>
+                        <a
+                            href="https://store.gx.me/de/studios/4e8ee183-aaf1-4f70-bbd0-11cb40ad5f2a/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GX.store ↗
+                        </a>
+                        <a
+                            href="https://modrinth.com/user/FreetimeMaker"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Modrinth ↗
+                        </a>
+                        <a
+                            href="https://www.curseforge.com/members/freetime_maker/projects"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            CurseForge ↗
+                        </a>
                     </div>
                 </section>
                 <section className="about-section" id="about">
@@ -484,7 +446,7 @@ export default function HomePage() {
                                         >
                                             <Image
                                                 className="technology-icon"
-                                                src={`/images/${image}.png`}
+                                                src={`/images/icons/techstack/${image}.png`}
                                                 alt=""
                                                 width={28}
                                                 height={28}
